@@ -225,7 +225,25 @@ summary:hover { background: #f3f6fd; }
 }
 
 .price, dd { font-variant-numeric: tabular-nums; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; border-top: 1px solid #aec1de; padding: 1rem 0; }
+.loan-summary { border-top: 1px solid #aec1de; }
+.energy-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .55rem;
+  margin-top: .9rem;
+  font-size: .85rem;
+}
+.energy-pill {
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #174581;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.energy-result .hint { flex-basis: 100%; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 1rem 0; }
 .stats > div + div { border-left: 1px solid #aec1de; padding-left: .75rem; }
 dt { color: var(--muted); font-size: .89rem; }
 .stats dd { margin-top: .15rem; font-weight: 800; font-size: clamp(1rem, 2.35vw, 1.95rem); letter-spacing: -.045em; overflow-wrap: anywhere; }

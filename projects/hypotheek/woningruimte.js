@@ -181,8 +181,8 @@ function calculate() {
   const isSingle = field('single').checked;
   const duo = duoPayment(rate);
   const validAmounts = salary > 0 && ![debt, own, reserved, appraisal].some(Number.isNaN) && appraisal !== 0;
-  const availableByYear = targetYear => validAmounts && !duo.error
-    ? mortgageByIncome(annual, rate, debt + duo.weighted, energy, isSingle, targetYear)
+  const availableByYear = (targetYear, targetEnergy = energy) => validAmounts && !duo.error
+    ? mortgageByIncome(annual, rate, debt + duo.weighted, targetEnergy, isSingle, targetYear)
     : null;
   const incomeLoan = availableByYear(year);
   const loan = incomeLoan === null ? null : Math.min(incomeLoan, appraisal ?? Infinity);
@@ -193,6 +193,16 @@ function calculate() {
   show('budget', loan === null ? '€ —' : money.format(Math.max(0, loan + own - reserved)));
   show('loan', loan === null ? '€ —' : money.format(loan));
   show('monthly', loan === null ? '€ —' : money.format(loan * monthlyPaymentFactor(rate, 360)));
+  field('energy-result').hidden = energy === 'unknown' || loan === null;
+  if (!field('energy-result').hidden) {
+    const loanWithoutExtra = Math.min(availableByYear(year, 'unknown'), appraisal ?? Infinity);
+    const extra = Math.round(loan - loanWithoutExtra);
+    const allowance = energyAllowance[energy];
+    show('energy-label', 'Label ' + energy);
+    show('energy-extra', extra > 0 ? '+ ' + money.format(extra) + ' leenruimte' : 'Geen extra leenruimte');
+    field('energy-limit').hidden = extra >= allowance;
+    show('energy-limit', 'De leennorm biedt voor dit label tot ' + money.format(allowance) + ' extra.');
+  }
   show('budget-note', loan !== null && loan < incomeLoan
     ? 'De taxatiewaarde begrenst je hypotheek. Ingevulde reserveringen zijn van je zoekbudget afgetrokken.'
     : 'Inclusief eigen inleg, na ingevulde reserveringen.');

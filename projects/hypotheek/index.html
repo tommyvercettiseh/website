@@ -98,10 +98,17 @@
           <p class="hint" id="norm-year">Hypotheekindicatie</p>
           <h2 id="budget-label">Jouw zoekbudget</h2>
           <p class="price" id="budget">€ —</p>
-          <dl class="stats">
-            <div><dt>Hypotheek</dt><dd id="loan">€ —</dd></div>
-            <div><dt>Bruto per maand</dt><dd id="monthly">€ —</dd></div>
-          </dl>
+          <div class="loan-summary">
+            <div class="energy-result" id="energy-result" hidden>
+              <span class="energy-pill" id="energy-label"></span>
+              <strong id="energy-extra"></strong>
+              <p class="hint" id="energy-limit" hidden></p>
+            </div>
+            <dl class="stats">
+              <div><dt>Hypotheek</dt><dd id="loan">€ —</dd></div>
+              <div><dt>Bruto per maand</dt><dd id="monthly">€ —</dd></div>
+            </dl>
+          </div>
           <p class="hint" id="budget-note">Inclusief eigen inleg, na ingevulde reserveringen.</p>
           <dl class="breakdown" id="duo-result" hidden>
             <div><dt id="duo-base-label">DUO-maandbedrag voor toetsing</dt><dd id="duo-base">€ —</dd></div>
@@ -149,6 +156,7 @@
         <p>Indicatie voor kopers die de AOW-leeftijd nog niet hebben bereikt, met aftrekbare hypotheekrente. Voor samen kopen tel je de bruto inkomens op. De planning houdt rente, inkomsten, uitgaven en schulden gelijk en rekent met de laatst beschikbare leennormen voor elk jaar.</p>
         <div>
           <a id="norm-source" href="https://zoek.officielebekendmakingen.nl/stcrt-2025-36471.html">Leennormen</a>
+          <a href="https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/tijdelijke-regeling-hypothecair-krediet/maximale-hypotheek-op-basis-van-energielabel">Energielabel</a>
           <a href="https://zoek.officielebekendmakingen.nl/stcrt-2024-35962.html">DUO-weging</a>
           <a href="https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/tijdelijke-regeling-hypothecair-krediet/maximale-hypotheek-op-basis-van-woningwaarde-ltv">Taxatiewaarde</a>
           <a href="https://www.cbs.nl/nl-nl/cijfers/detail/85773NED">CBS-prijsindex</a>
